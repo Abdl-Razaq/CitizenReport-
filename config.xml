@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.abdulrazaq.citizenreport" version="1.0.0" xmlns="http://w3.org/ns/widget" xmlns:cdv="http://apache.org/ns/1.0">
+    <name>CitizenReport</name>
+    <description>Citizens Incident Reporting Solution App</description>
+    <author email="abdulrazaq@example.com">Abdulrazaq</author>
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="AndroidInsecureFileModeEnabled" value="true" />
+    <platform name="android">
+    <config-file parent="/*" target="AndroidManifest.xml">
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" xmlns:android="http://schemasabout:sanitized" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" xmlns:android="http://schemasabout:sanitized" />
+    </config-file>
+    </platform>
+
+</widget>

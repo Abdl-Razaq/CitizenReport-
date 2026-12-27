@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CitizenReport</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <h1>CitizenReport</h1>
+    <button id="logoutBtn" class="btn-small hidden">Logout</button>
+  </header>
+
+  <!-- Live In-App Notification Banner (Feature #4) -->
+  <div id="notifyBanner" class="notify-banner hidden"></div>
+
+  <!-- AUTH VIEW (Feature #8: Login Functionality) -->
+  <section id="authSection" class="container">
+    <div class="card">
+      <h2 id="authTitle">Sign In</h2>
+      <p class="muted">Report emergencies and track live community incidents.</p>
+      
+      <form id="authForm">
+        <label>Email</label>
+        <input type="email" id="authEmail" placeholder="you@example.com" required>
+        
+        <label>Password (min. 6 chars)</label>
+        <input type="password" id="authPassword" placeholder="••••••••" minlength="6" required>
+        
+        <button type="submit" id="authSubmitBtn" class="btn-primary">Login</button>
+      </form>
+
+      <p class="switch-text">
+        <span id="authSwitchPrompt">Don't have an account?</span>
+        <a href="#" id="toggleAuthMode">Create Account</a>
+      </p>
+      <p id="authError" class="error-text"></p>
+    </div>
+  </section>
+
+  <!-- MAIN APP VIEW -->
+  <main id="appSection" class="container hidden">
+    
+    <!-- Bottom/Top Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="feedTab">All Incidents</button>
+      <button class="tab-btn" data-tab="reportTab">+ Report</button>
+      <button class="tab-btn" data-tab="myReportsTab">My Reports</button>
+    </div>
+
+    <!-- TAB 1: LIVE INCIDENT FEED + CATEGORY FILTER (Features #2, #3, #5) -->
+    <section id="feedTab" class="tab-content">
+      <div class="filter-bar">
+        <label for="categoryFilter">Filter by Category:</label>
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Accident">Accident</option>
+          <option value="Fighting">Fighting</option>
+          <option value="Rioting">Rioting</option>
+          <option value="Fire">Fire Outbreak</option>
+          <option value="Medical">Medical Emergency</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div id="incidentList" class="incident-list">
+        <p class="muted center">Loading live incidents...</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: SUBMIT NEW INCIDENT (Features #1, #6, #7) -->
+    <section id="reportTab" class="tab-content hidden">
+      <div class="card">
+        <h2>Report New Incident</h2>
+        <form id="incidentForm">
+          <label>Incident Title</label>
+          <input type="text" id="incTitle" placeholder="e.g., Traffic collision at junction" required>
+
+          <label>Category</label>
+          <select id="incCategory" required>
+            <option value="Accident">Accident</option>
+            <option value="Fighting">Fighting</option>
+            <option value="Rioting">Rioting</option>
+            <option value="Fire">Fire Outbreak</option>
+            <option value="Medical">Medical Emergency</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label>Description</label>
+          <textarea id="incDesc" rows="3" placeholder="Describe what is happening..." required></textarea>
+
+          <!-- Feature #6: Geolocation (Latitude & Longitude) -->
+          <label>Location Coordinates</label>
+          <div class="geo-box">
+            <button type="button" id="getLocationBtn" class="btn-secondary">Get Current GPS Location</button>
+            <div class="geo-inputs">
+              <input type="text" id="incLat" placeholder="Latitude" required>
+              <input type="text" id="incLng" placeholder="Longitude" required>
+            </div>
+            <small id="geoStatus" class="muted">Tap button to auto-detect GPS or enter manually.</small>
+          </div>
+
+          <!-- Feature #7: Picture of the Incident -->
+          <label>Photo of Incident</label>
+          <input type="file" id="incPhoto" accept="image/*" required>
+          <img id="photoPreview" class="photo-preview hidden" alt="Preview">
+
+          <button type="submit" id="submitIncidentBtn" class="btn-primary">Submit Report</button>
+          <p id="reportStatus" class="status-text"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: USER'S OWN SUBMITTED INCIDENTS (Feature #8) -->
+    <section id="myReportsTab" class="tab-content hidden">
+      <h2>My Submitted Incidents</h2>
+      <div id="myIncidentList" class="incident-list">
+        <p class="muted center">You haven't submitted any incidents yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
